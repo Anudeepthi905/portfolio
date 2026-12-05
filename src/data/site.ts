@@ -181,9 +181,9 @@ export const projects: Project[] = [
     label: "SETSCI 2024",
     context: "Academic project, published in SETSCI Vol. 17 (2024).",
     problem:
-      "Predict crop yield for three Telangana districts from soil nutrient and climate data.",
+      "Predict crop yield for three Telangana districts from soil nitrogen, phosphorus and potassium (NPK) data.",
     built:
-      "Compared Random Forest, Gradient Boosting and SVR on soil nutrient and climate data from three Telangana districts, scored with MSE, RMSE and R². Built a Streamlit app that reads Soil Health Card NPK values via OCR and suggests the best crop with predicted yield.",
+      "Compared five regression algorithms per crop (KNN, decision tree, SVR, Random Forest, Gradient Boosting) on soil NPK data from three Telangana districts, scored with MSE, RMSE and R². Built a Streamlit app that reads Soil Health Card NPK values via OCR and suggests the best crop with its predicted yield.",
     // TODO: which model did best, and why that result was trusted.
     decision: undefined,
     // TODO: what you'd do differently.

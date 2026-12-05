@@ -29,7 +29,7 @@ anudeepthi905@gmail.com | linkedin.com/in/anu-deepthi | github.com/Anudeepthi905
 
 ### Crop Yield Prediction – Academic (Published)
 
-- Compared Random Forest, Gradient Boosting, and SVR models for predicting crop yield from soil nutrient and climate data in three Telangana districts, evaluated with MSE, RMSE, and R².
+- Compared five regression algorithms for predicting crop yield from soil NPK data in three Telangana districts, evaluated with MSE, RMSE, and R².
 - Built a Streamlit app that reads Soil Health Card NPK values via OCR and suggests the best crop with predicted yield (scikit-learn).
 
 ### Multilingual Visual Description and Captioning for Accessibility – Academic
