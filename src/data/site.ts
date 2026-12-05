@@ -74,6 +74,8 @@ export type Project = {
   links: Link[];
   /** Optional live app/demo URL, rendered as "Try it ↗". Hidden while undefined. */
   liveUrl?: string;
+  /** Optional small helper text shown next to "Try it", e.g. a cold-start note. */
+  liveNote?: string;
   /** Real screenshot only. Leave undefined for no image. */
   image?: ProjectImage;
 };
@@ -193,8 +195,9 @@ export const projects: Project[] = [
       { label: "Paper", href: "https://doi.org/10.36287/setsci.17.1.0040" },
       { label: "Code", href: "https://github.com/Anudeepthi905/crop-yield-prediction" },
     ],
-    // TODO: Streamlit Cloud URL once it's deployed.
-    liveUrl: undefined,
+    liveUrl: "https://crop-yield-prediction-npk.streamlit.app/",
+    // Streamlit Community Cloud apps sleep when idle.
+    liveNote: "may take a few seconds to wake up",
     image: undefined,
   },
   {

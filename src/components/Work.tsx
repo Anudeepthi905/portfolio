@@ -32,8 +32,10 @@ function WriteUp({ project }: { project: Project }) {
 
 function Meta({ project }: { project: Project }) {
   // "Try it" first when a live URL is set; links without a URL never render.
-  const allLinks = [
-    ...(project.liveUrl ? [{ label: "Try it", href: project.liveUrl }] : []),
+  const allLinks: { label: string; href: string; note?: string }[] = [
+    ...(project.liveUrl
+      ? [{ label: "Try it", href: project.liveUrl, note: project.liveNote }]
+      : []),
     ...project.links,
   ].filter((link) => link.href);
 
@@ -46,10 +48,14 @@ function Meta({ project }: { project: Project }) {
       {allLinks.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
           {allLinks.map((link) => (
-            <li key={link.href}>
+            // A link with a note gets its own row so the other links stay together.
+            <li
+              key={link.href}
+              className={`flex flex-wrap items-center gap-x-2 ${link.note ? "basis-full" : ""}`}
+            >
               <ExternalLink
                 href={link.href}
-                aria-label={`${link.label}: ${project.title} (opens in a new tab)`}
+                aria-label={`${link.label}: ${project.title}${link.note ? ` (${link.note})` : ""} (opens in a new tab)`}
                 className="inline-flex min-h-11 items-center gap-1 text-[15px] font-medium text-accent-strong"
               >
                 <span className="link">{link.label}</span>
@@ -57,6 +63,11 @@ function Meta({ project }: { project: Project }) {
                   <ArrowUpRightIcon />
                 </span>
               </ExternalLink>
+              {link.note && (
+                <span aria-hidden="true" className="font-mono text-[12px] text-muted">
+                  {link.note}
+                </span>
+              )}
             </li>
           ))}
         </ul>
