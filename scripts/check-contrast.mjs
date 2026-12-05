@@ -67,17 +67,19 @@ const UI = 3; // large text, icons, focus rings, UI parts
 const pairs = [
   ["Body text on page", "text", "bg", BODY],
   ["Body text on card", "text", "surface", BODY],
-  ["Body text on lavender card", "text", "surface-alt", BODY],
+  ["Body text on pink card", "text", "surface-alt", BODY],
   ["Muted text on page", "text-muted", "bg", BODY],
   ["Muted text on card", "text-muted", "surface", BODY],
-  ["Muted text on lavender card", "text-muted", "surface-alt", BODY],
+  ["Muted text on pink card", "text-muted", "surface-alt", BODY],
   ["Link text on page", "accent-strong", "bg", BODY],
   ["Link text on card", "accent-strong", "surface", BODY],
-  ["Link text on lavender card", "accent-strong", "surface-alt", BODY],
+  ["Link text on pink card", "accent-strong", "surface-alt", BODY],
   ["Primary button text", "on-primary", "primary", BODY],
-  ["Focus ring / active UI on page", "accent", "bg", UI],
-  ["Focus ring / active UI on card", "accent", "surface", UI],
-  ["Monogram on lavender", "accent-strong", "surface-alt", BODY],
+  ["Focus ring on page", "accent-strong", "bg", UI],
+  ["Focus ring on card", "accent-strong", "surface", UI],
+  ["Focus ring on pink card", "accent-strong", "surface-alt", UI],
+  ["Active nav item", "accent-strong", "bg", BODY],
+  ["Monogram on pink", "accent-strong", "surface-alt", BODY],
   ...["mint", "peach", "sky", "butter", "rose"].flatMap((t) => [
     [`Text on ${t} tint (on page)`, "text", t, BODY, "bg"],
     [`Text on ${t} tint (on card)`, "text", t, BODY, "surface"],
@@ -104,8 +106,9 @@ for (const [themeName, theme] of [
 }
 
 console.log(
-  "\nNote: --border is a decorative hairline and is not required to meet 3:1;" +
-    " no control relies on it to be identified.",
+  "\nNote: --border (hairlines) and --accent (dots, tags, tile fills) are decorative" +
+    " and not required to meet 3:1; nothing relies on them to be identified." +
+    " Focus rings and active states use --accent-strong.",
 );
 console.log(failures === 0 ? "\nAll pairs pass WCAG AA." : `\n${failures} pair(s) FAIL.`);
 process.exit(failures === 0 ? 0 : 1);

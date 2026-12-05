@@ -25,12 +25,12 @@
   color-scheme: light;
   --bg: #fbfaf7;
   --surface: #ffffff;
-  --surface-alt: #f4f1fa;
+  --surface-alt: #fceff4;
   --text: #2e2a33;
   --text-muted: #6b6573;
   --border: #e9e4ef;
-  --accent: #8e7cc3;
-  --accent-strong: #6e5ba8;
+  --accent: #f2a7c3;
+  --accent-strong: #b0476f;
   --on-primary: #ffffff;
   --primary: var(--accent-strong);
   --header-bg: rgb(251 250 247 / 0.82);
@@ -45,17 +45,17 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #1b1a21;
-    --surface: #23222b;
-    --surface-alt: #2a2833;
+    --bg: #1e1a1d;
+    --surface: #272226;
+    --surface-alt: #2f282d;
     --text: #eceaf2;
     --text-muted: #a9a4b5;
     --border: #36343f;
-    --accent: #b9a9e8;
-    --accent-strong: #cfc3f2;
-    --on-primary: #1b1a21;
-    --primary: var(--accent);
-    --header-bg: rgb(27 26 33 / 0.82);
+    --accent: #f5b8cf;
+    --accent-strong: #f9cfe0;
+    --on-primary: #1e1a1d;
+    --primary: var(--accent-strong);
+    --header-bg: rgb(30 26 29 / 0.82);
 
     --mint: rgb(157 214 190 / 0.16);
     --peach: rgb(244 184 152 / 0.16);
@@ -67,17 +67,17 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1b1a21;
-  --surface: #23222b;
-  --surface-alt: #2a2833;
+  --bg: #1e1a1d;
+  --surface: #272226;
+  --surface-alt: #2f282d;
   --text: #eceaf2;
   --text-muted: #a9a4b5;
   --border: #36343f;
-  --accent: #b9a9e8;
-  --accent-strong: #cfc3f2;
-  --on-primary: #1b1a21;
-  --primary: var(--accent);
-  --header-bg: rgb(27 26 33 / 0.82);
+  --accent: #f5b8cf;
+  --accent-strong: #f9cfe0;
+  --on-primary: #1e1a1d;
+  --primary: var(--accent-strong);
+  --header-bg: rgb(30 26 29 / 0.82);
 
   --mint: rgb(157 214 190 / 0.16);
   --peach: rgb(244 184 152 / 0.16);
@@ -125,6 +125,18 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* Nicer line breaks: no lonely last words in paragraphs, balanced headings. */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 /* Fluid type */
 .text-name {
   font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); /* ~36px → 56px */
@@ -138,7 +150,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -172,18 +184,34 @@ body {
       transform 180ms ease,
       border-color 180ms ease;
   }
-  .lift:hover {
-    transform: translateY(-2px);
-  }
   .nudge {
     transition: transform 160ms ease;
   }
-  a:hover .nudge,
-  .nudge-parent:hover .nudge {
-    transform: translateX(3px);
-  }
   .chip {
     transition: filter 150ms ease;
+  }
+  /* Hover motion only on devices that really hover (avoids "stuck" hovers after a tap). */
+  @media (hover: hover) {
+    .lift:hover {
+      transform: translateY(-2px);
+    }
+    a:hover .nudge,
+    .nudge-parent:hover .nudge {
+      transform: translateX(3px);
+    }
+  }
+
+  /* Optional avatar: one gentle wave when the section appears, and on hover. */
+  .reveal.is-visible .wave,
+  .wave:hover {
+    animation: wave 1.2s ease-in-out 1;
+    transform-origin: 70% 80%;
+  }
+  @keyframes wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(8deg); }
+    30% { transform: rotate(-5deg); }
+    45% { transform: rotate(6deg); }
   }
 
   /* Reveal on scroll: only when JS has marked the page ready (see layout). */

@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { offTheClock, type InterestKey, type Tint } from "@/data/site";
 import { formatMonth } from "@/lib/format";
-import { BookIcon, BrushIcon, DanceIcon, GamesIcon } from "./Icons";
+import { BookIcon, CrochetIcon, DanceIcon, GamesIcon } from "./Icons";
 import { Mono, Section, tintBg } from "./Section";
 
 const icons: Record<InterestKey, React.ComponentType<{ className?: string }>> = {
   books: BookIcon,
-  art: BrushIcon,
+  art: CrochetIcon,
   dance: DanceIcon,
   games: GamesIcon,
 };
@@ -27,7 +27,8 @@ export function OffTheClock() {
     <Section id="off-the-clock" num={6} title="Off the clock">
       {intro && <p className="max-w-[680px] text-lg text-text">{intro}</p>}
 
-      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      {/* 1 column on very narrow phones (sentences get cramped at ~130px), 2×2 from 420px, 4 across on wide screens. */}
+      <ul className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         {interests.map((item) => {
           const Icon = icons[item.key];
           return (

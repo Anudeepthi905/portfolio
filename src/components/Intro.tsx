@@ -3,11 +3,13 @@ import { ExternalLink } from "./ExternalLink";
 import { ArrowUpRightIcon } from "./Icons";
 
 const quiet =
-  "inline-flex h-11 items-center gap-1.5 rounded-full border border-border px-4 text-[15px] text-text transition-colors hover:border-accent hover:text-accent-strong";
+  "inline-flex h-11 items-center gap-1.5 rounded-full border border-border px-4 text-[15px] text-text transition-colors hover:border-accent-strong hover:text-accent-strong";
 
 export function Intro() {
+  // No reveal animation here: the intro is above the fold and holds the LCP element,
+  // so it must paint immediately.
   return (
-    <section aria-labelledby="intro-heading" className="reveal pb-16 pt-14 sm:pb-24 sm:pt-24">
+    <section aria-labelledby="intro-heading" className="pb-16 pt-14 sm:pb-24 sm:pt-24">
       <p className="font-mono text-[13px] text-muted">{profile.label}</p>
       <h1
         id="intro-heading"
@@ -36,11 +38,17 @@ export function Intro() {
         <li>
           <ExternalLink href={links.github} className={quiet}>
             GitHub
+            <span className="nudge inline-flex text-muted">
+              <ArrowUpRightIcon />
+            </span>
           </ExternalLink>
         </li>
         <li>
           <ExternalLink href={links.linkedin} className={quiet}>
             LinkedIn
+            <span className="nudge inline-flex text-muted">
+              <ArrowUpRightIcon />
+            </span>
           </ExternalLink>
         </li>
         <li>

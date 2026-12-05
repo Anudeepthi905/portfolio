@@ -8,9 +8,9 @@ anudeepthi905@gmail.com | linkedin.com/in/anu-deepthi | github.com/Anudeepthi905
 ### Software Engineer – Enspirit – May 2025 - Present
 
 - Built Next.js sites and integrations for client projects, including server-side SendGrid transactional email.
-- Automated end-to-end regression tests with Playwright via the in-house release-validation platform AURA.
+- Automated Playwright end-to-end tests via in-house AURA for game-play, purchase and booking flows.
 - Reviewed four live applications and wrote technical breakdowns (stack, auth, database, deployment, testing) using AI-assisted code analysis, checking each finding against the code.
-- Delivered client sites on Webflow, WordPress, Squarespace, Wix, and Hostinger.
+- Delivered Webflow, WordPress, Squarespace, Wix, and Hostinger sites, plus client handover training.
 - Mentored two interns; currently building a Bazaarvoice integration.
 
 ### Software Engineer Intern – Enspirit – Jan 2025 - May 2025
@@ -29,7 +29,7 @@ anudeepthi905@gmail.com | linkedin.com/in/anu-deepthi | github.com/Anudeepthi905
 
 ### Crop Yield Prediction – Academic (Published)
 
-- Compared five regression algorithms for predicting crop yield from soil NPK data in three Telangana districts, evaluated with MSE, RMSE, and R².
+- Compared five regression models (KNN, decision tree, SVR, Random Forest, Gradient Boosting) to predict crop yield from soil NPK data in three Telangana districts, evaluated with MSE, RMSE, and R².
 - Built a Streamlit app that reads Soil Health Card NPK values via OCR and suggests the best crop with predicted yield (scikit-learn).
 
 ### Multilingual Visual Description and Captioning for Accessibility – Academic
@@ -51,10 +51,10 @@ G. Narayanamma Institute of Technology and Science – B.Tech Computer Science a
 ## Certifications and Achievements
 
 - Consistency Award and Punctuality Pro Award at work; Growth Hackers team, Elevate Season One.
-- 2nd position, Major Project Expo, G. Narayanamma Institute of Technology and Science.
+- 3rd position, Major Project Expo, G. Narayanamma Institute of Technology and Science (2024).
 - Merit Certificate, MEGATHON 2022, E-Cell IIIT Hyderabad.
 - 30 Days of Google Cloud (2021): Cloud Engineering and Data Science & Machine Learning tracks.
-- EPAM UpSkill India, EPAM Systems.
+- EPAM UpSkill India (Java), EPAM Systems; Infosys Springboard: AI & Computer Vision (2023).
 
 ## Skills
 

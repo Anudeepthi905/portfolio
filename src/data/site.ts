@@ -259,9 +259,9 @@ export const experience: Role[] = [
     start: "2025-05",
     bullets: [
       "Built Next.js sites and integrations for client projects, including server-side SendGrid transactional email.",
-      "Automated end-to-end regression tests with Playwright via the in-house release-validation platform AURA.",
+      "Automated Playwright end-to-end tests through the in-house release-validation platform AURA, covering critical user journeys such as game-play, product purchase and travel booking flows.",
       "Reviewed four live applications and wrote technical breakdowns (stack, auth, database, deployment, testing) using AI-assisted code analysis, checking each finding against the code.",
-      "Delivered client sites on Webflow, WordPress, Squarespace, Wix, and Hostinger.",
+      "Delivered client sites on Webflow, WordPress, Squarespace, Wix and Hostinger, and ran handover training so clients could update content themselves.",
       "Mentored two interns; currently building a Bazaarvoice integration.",
     ],
   },
@@ -298,10 +298,13 @@ export const publications: Publication[] = [
 
 export const awards: string[] = [
   "Consistency Award and Punctuality Pro Award at work; Growth Hackers team, Elevate Season One.",
-  "2nd position, Major Project Expo, G. Narayanamma Institute of Technology and Science.",
+  "3rd position, Major Project Expo, G. Narayanamma Institute of Technology and Science (2024).",
   "Merit Certificate, MEGATHON 2022, E-Cell IIIT Hyderabad.",
+  "NASA International Space Apps Challenge – Pre-Qualifier (2022).",
   "30 Days of Google Cloud (2021): Cloud Engineering and Data Science & Machine Learning tracks.",
   "EPAM UpSkill India, EPAM Systems.",
+  "Infosys Springboard: AI & Computer Vision (2023).",
+  "Cisco Networking Academy: Introduction to Cybersecurity (2024).",
 ];
 
 export const skills: SkillGroup[] = [
@@ -420,7 +423,7 @@ export const offTheClock: {
       key: "art",
       label: "Art & craft",
       tint: "peach",
-      text: "I paint and make things by hand when I get the time.",
+      text: "I paint and crochet when I get the time.",
     },
     {
       key: "dance",

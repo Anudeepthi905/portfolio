@@ -9,7 +9,7 @@ export const ogAlt = `${profile.name} — Software Engineer`;
 const BG = "#FBFAF7";
 const TEXT = "#2E2A33";
 const MUTED = "#6B6573";
-const ACCENT = "#8E7CC3";
+const ACCENT = "#F2A7C3";
 
 /**
  * Load a Google font as TTF for the image renderer. Returns null if the
@@ -28,7 +28,7 @@ async function loadFont(family: string, weight: number): Promise<ArrayBuffer | n
   }
 }
 
-/** Name in the heading font, "Software Engineer" in mono, a lavender bar. */
+/** Name in the heading font, "Software Engineer" in mono, a pink accent bar. */
 export async function renderOgImage() {
   const [manrope, mono] = await Promise.all([
     loadFont("Manrope", 600),

@@ -72,10 +72,17 @@ export const DanceIcon = (p: IconProps) => (
   </Svg>
 );
 
-export const BrushIcon = (p: IconProps) => (
+/** Art & craft: a ball of yarn with a crochet hook. */
+export const CrochetIcon = (p: IconProps) => (
   <Svg {...p}>
-    <path d="M19.5 3.5l-9 9" />
-    <path d="M10.5 12.5c-2.2-.4-4.3 1-4.6 3.4-.2 1.6-.8 2.9-2.4 3.6 3.3 1 7.6.4 8.3-3.2.3-1.5-.2-3-1.3-3.8Z" />
+    {/* yarn ball */}
+    <circle cx="9" cy="15" r="5.5" />
+    <path d="M4.2 13.2c3-.2 6.3 1.3 8.6 4.1M5.6 10.4c2.8.7 5.3 2.9 6.9 6.1" />
+    {/* hook */}
+    <path d="M13 11l6.6-6.6" />
+    <path d="M19.6 4.4c.9-.9 2.1.3 1.2 1.2l-.6.4" />
+    {/* loose strand */}
+    <path d="M14.5 15.5c2 0 3 1.6 5.5 1.5" />
   </Svg>
 );
 

@@ -1,7 +1,7 @@
 import { howIWork, type Tint } from "@/data/site";
 import { Section, tintBg } from "./Section";
 
-const stepTints: Tint[] = ["sky", "rose", "peach", "mint"];
+const stepTints: Tint[] = ["rose", "sky", "peach", "mint"];
 
 export function HowIWork() {
   const steps = howIWork.steps;

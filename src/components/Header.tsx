@@ -66,6 +66,13 @@ export function Header() {
 
     focusables().find((el) => el.closest("#mobile-menu"))?.focus();
 
+    // Close if the viewport grows to the desktop layout (e.g. tablet rotation).
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onDesktop);
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -89,6 +96,7 @@ export function Header() {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
     };
   }, [open]);
 

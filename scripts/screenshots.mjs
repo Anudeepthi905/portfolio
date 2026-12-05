@@ -93,7 +93,7 @@ for (const width of [390, 1280]) {
   check("Reload keeps the chosen theme", attr === "dark", `data-theme=${attr}`);
   const early = await page.evaluate(() => window.__themeSetBeforeBody);
   check("Theme applied before <body> is parsed (no flash)", early === true);
-  check("Dark background after reload", (await bgOf(page)) === "#1b1a21", await bgOf(page));
+  check("Dark background after reload", (await bgOf(page)) === "#1e1a1d", await bgOf(page));
   await context.close();
 }
 
@@ -105,12 +105,12 @@ for (const width of [390, 1280]) {
   const before = await bgOf(page);
   await page.emulateMedia({ colorScheme: "dark" });
   const after = await bgOf(page);
-  check("System mode switches live with the OS", before === "#fbfaf7" && after === "#1b1a21", `${before} → ${after}`);
+  check("System mode switches live with the OS", before === "#fbfaf7" && after === "#1e1a1d", `${before} → ${after}`);
   await context.close();
 }
 
 // 3. No horizontal scroll at any target width.
-for (const width of [360, 390, 768, 1024, 1280, 1440]) {
+for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
   const page = await context.newPage();
   await page.goto(BASE);
@@ -147,6 +147,38 @@ for (const width of [360, 390, 768, 1024, 1280, 1440]) {
   await page.goto(BASE);
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.screenshot({ path: `${OUT}/390-menu-open-dark.png` });
+  await context.close();
+}
+
+// 6. Copy email switches to the copied state.
+{
+  const context = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
+  const page = await context.newPage();
+  await page.goto(BASE);
+  const button = page.getByRole("button", { name: /^Copy email address/ });
+  await button.scrollIntoViewIfNeeded();
+  await button.click();
+  await page.waitForFunction(
+    () => document.querySelector('button[aria-label^="Copy email address"]')?.dataset.state === "copied",
+    null,
+    { timeout: 2000 },
+  ).catch(() => {});
+  const state = await button.getAttribute("data-state");
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  check("Copy email shows the check mark and fills the clipboard", state === "copied" && clip.includes("@"), `${state} / ${clip}`);
+  await context.close();
+}
+
+// 7. Anchor links land below the sticky header.
+{
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await page.goto(BASE);
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Experience" }).click();
+  await page.waitForTimeout(400);
+  const headingTop = await page.evaluate(() => document.getElementById("experience-heading").getBoundingClientRect().top);
+  const headerBottom = await page.evaluate(() => document.querySelector("header").getBoundingClientRect().bottom);
+  check("Anchor scroll leaves the heading below the sticky header", headingTop >= headerBottom, `heading ${Math.round(headingTop)}px, header ${Math.round(headerBottom)}px`);
   await context.close();
 }
 

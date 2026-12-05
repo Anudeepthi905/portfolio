@@ -82,7 +82,7 @@ function Header({ project }: { project: Project }) {
       <p className="flex flex-wrap items-center gap-2">
         <Mono>{project.label}</Mono>
         {project.award && (
-          <span className="rounded-full bg-butter px-2.5 py-0.5 font-mono text-[12px] text-text">
+          <span className="rounded-full bg-rose px-2.5 py-0.5 font-mono text-[12px] text-text">
             {project.award}
           </span>
         )}

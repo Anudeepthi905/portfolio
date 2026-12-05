@@ -13,7 +13,7 @@ Anything left blank stays hidden on the site.
 
 ## Art & craft
 
-- I paint and make things by hand when I get the time.
+- I paint and crochet when I get the time.
 
 ## Dance
 
